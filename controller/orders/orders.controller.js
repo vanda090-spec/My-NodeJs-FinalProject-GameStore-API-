@@ -20,8 +20,8 @@ export const getOrderByID = async (req, res) => {
         const { status, ...data } = response;
 
         const fixedOrder = {...data,
-            orderDate: dateTimeFormater_il.formatDate(data.orderID.OrderDate),
-            orderTime: dateTimeFormater_il.formatTime(data.orderID.OrderDate)
+            orderDate: dateTimeFormater_il.formatDate(data.order.OrderDate),
+            orderTime: dateTimeFormater_il.formatTime(data.order.OrderDate)
         };
         res.status(status).json(fixedOrder);
 

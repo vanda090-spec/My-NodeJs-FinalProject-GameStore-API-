@@ -1,20 +1,20 @@
 import {Router} from 'express';
 import {getAllGames,getGamesByID,postNewGame,updateGame,deleteGameByID} from "../../controller/games/games.controller.js";
 import { getLiveGames,gamesByCategory,latestNews } from "../../controller/games/games.controller.js"
-import {validateToken} from "../../middleware/validateToken.js";
+
 export const router=Router();
 
-router.get('/',validateToken,getAllGames);
-router.get('/gamesInfo/live',validateToken,getLiveGames);
-router.get('/gamesInfo/category',validateToken,gamesByCategory);
-router.get('/gamesInfo/news',validateToken,latestNews);
-router.get('/:gameID',validateToken,getGamesByID);
+router.get('/',getAllGames);
+router.get('/gamesInfo/live',getLiveGames);
+router.get('/gamesInfo/category',gamesByCategory);
+router.get('/gamesInfo/news',latestNews);
+router.get('/:gameID',getGamesByID);
 
-router.post('/',validateToken,postNewGame);
+router.post('/',postNewGame);
 
-router.put('/:gameID',validateToken,updateGame);
+router.put('/:gameID',updateGame);
 
-router.delete('/:gameID',validateToken,deleteGameByID);
+router.delete('/:gameID',deleteGameByID);
 
 
 export default router;

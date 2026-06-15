@@ -1,16 +1,16 @@
 import { Router } from "express";
 import { getAllworkers, getWorkerByID,postNewWorker, updateWorker, deleteWorkerByID } from "../../controller/workers/workers.cotroller.js";
-import {validateToken} from "../../middleware/validateToken.js";
+
 const router = Router();
 
-router.get('/',validateToken, getAllworkers);
-router.get('/:workerID',validateToken,getWorkerByID);
+router.get('/', getAllworkers);
+router.get('/:workerID',getWorkerByID);
 
-router.post('/',validateToken,postNewWorker);
+router.post('/',postNewWorker);
 
-router.put('/:workerID',validateToken,updateWorker);
+router.put('/:workerID',updateWorker);
 
-router.delete('/:workerID',validateToken,deleteWorkerByID);
+router.delete('/:workerID',deleteWorkerByID);
 
 
 export default router;

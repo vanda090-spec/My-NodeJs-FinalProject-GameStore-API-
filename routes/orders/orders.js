@@ -1,17 +1,17 @@
 import { Router } from "express";
 import {getAllOrders,getOrderByID,postNewOrder,updateOrder,deleteOrderByID} from "../../controller/orders/orders.controller.js";
-import {validateToken} from "../../middleware/validateToken.js";
+
 
 export const router = Router();
 
 router.get('/', getAllOrders);
-router.get('/:orderID',validateToken,getOrderByID);
+router.get('/:orderID',getOrderByID);
 
-router.post('/',validateToken,postNewOrder);
+router.post('/',postNewOrder);
 
-router.put('/:orderID',validateToken,updateOrder);
+router.put('/:orderID',updateOrder);
 
-router.delete('/:orderID',validateToken,deleteOrderByID);
+router.delete('/:orderID',deleteOrderByID);
 
 
 
