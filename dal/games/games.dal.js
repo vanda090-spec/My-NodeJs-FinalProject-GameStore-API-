@@ -1,4 +1,7 @@
+import { Model } from "sequelize";
 import {Games} from "../../models/games/games.model.js";
+import { Order } from "../../models/orders/orders.model.js";
+
 export const gameDal = {
    getAllGames: () => Games.findAll(),
 

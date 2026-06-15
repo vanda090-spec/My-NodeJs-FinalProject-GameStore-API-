@@ -1,5 +1,6 @@
 import { getAllGamesService, getGamesByIDService, postNewGameService, updateGameService, deleteGameByIDService } from "../../services/games/games.service.js";
 import {getLiveGamesService,gamesByPlatformService,gamesByCategoryService,gamesByReleaseDateService,gamesByFilterService ,gamesByDetailsService,liveGiveawaysService, latestNewsService} from '../../services/games/games.externalApi.service.js';
+import { dateTimeFormater_il } from "../../utils/dateTimeFormater_il.js";
 
 export const getAllGames = async (req, res) => {
     try {
@@ -128,9 +129,14 @@ export const getGamesByID = async (req, res) => {
 
         const response = await getGamesByIDService(gameID);
 
-        const { status, ...data } = response;
+        const { status,...data } = response;
 
-        res.status(status).json(data);
+         const fixedGame = {...data,
+            gameDate: dateTimeFormater_il.formatDate(data.gameId.GameDateAdded),
+            gameTime: dateTimeFormater_il.formatTime(data.gameId.GameDateAdded)
+        };
+
+        res.status(status).json(fixedGame);
 
     } catch (err) {
         res.status(err.status || 500).json(err.message);
