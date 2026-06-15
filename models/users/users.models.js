@@ -13,8 +13,8 @@ export const User = sequelize.define('User', {
         allowNull: false,
         field:"UserName",
         validate:{
-            is:/^[a-z]+$/i,
-            len:[1,20]        
+            is:/^[a-z0-9_]+$/i,
+            len:[3,20]        
         }
 
     },
@@ -37,6 +37,7 @@ export const User = sequelize.define('User', {
     },
     userPhone: {
         type: DataTypes.STRING,
+        unique:true,
         allowNull: false,
         field:"UserPhone",
         validate:{
