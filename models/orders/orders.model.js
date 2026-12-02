@@ -28,7 +28,7 @@ export const Order = sequelize.define('Order', {
     },
     WorkerID:{
         type:DataTypes.INTEGER,
-        allowNull:false
+        allowNull:true
     }
 },
 {

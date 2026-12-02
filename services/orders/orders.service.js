@@ -72,3 +72,50 @@ export const deleteOrderByIDService = async (orderID) => {
     logger.info(msg);
     return { status: 200, message: msg };
 }
+
+export const checkoutService = async (userID, items) => {
+    if (!Array.isArray(items) || items.length === 0) {
+        throw { status: 400, message: "Cart is empty or invalid" };
+    }
+
+    const orders = items.map((item) => {
+        if (
+            !Number.isInteger(item?.GameID) ||
+            item.GameID <= 0 ||
+            !Number.isInteger(item.OrderCount) ||
+            item.OrderCount <= 0
+        ) {
+            throw { status: 400, message: "Invalid order data" };
+        }
+
+        return {
+            userID: userID,
+            GameID: item.GameID,
+            OrderCount: item.OrderCount,
+            WorkerID: null
+        };
+    });
+
+     let createdOrders;
+
+    try {
+        createdOrders = await orderDal.checkout(orders);
+    } catch (err) {
+        if (err.name === "SequelizeForeignKeyConstraintError") {
+            throw {
+                status: 400,
+                message: "Invalid game or user reference"
+            };
+        }
+
+        throw err;
+    }
+    const msg = "Checkout completed successfully";
+    logger.info(msg);
+
+    return {
+        status: 201,
+        message: msg,
+        orders: createdOrders
+    };
+};
