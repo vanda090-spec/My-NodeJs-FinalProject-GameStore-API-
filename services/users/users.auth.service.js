@@ -52,7 +52,7 @@ export const registerUserService = async (userData) => {
         throw { status: 400,message:message};
     }
 
-    const { userPassword, ...cleanUser } = user
+    const { userPassword, ...cleanUser } = user.toJSON()
     const message = `New user ${user.userName} registered`;
     logger.info(message);
     return { status: 201, message,user: cleanUser };
