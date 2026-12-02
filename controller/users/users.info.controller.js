@@ -43,3 +43,16 @@ export const  deleteUserByID = async (req,res)=>{
         res.status(err.status || 500).json(err.message);
     }
 }
+
+export const getMe = async (req,res)=>{
+        try{
+            const {userID}=req.user
+            const response = await getUserByIdService(userID)
+            const {status, ...data}=response;
+
+            res.status(status).json(data)
+        }
+        catch(err){
+            res.status(err.status|| 500).json(err.message)
+        }
+    }

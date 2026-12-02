@@ -38,11 +38,12 @@ export const getUserByIdService = async (userID) => {
         }
     }
     const message = `User ${user.userName} found`;
+    const {userPassword, ...cleanUser}=user.toJSON()
     logger.info(message);
     return {
         status: 200,
         message: message,
-        user: user
+        user: cleanUser
     }
 }
 
