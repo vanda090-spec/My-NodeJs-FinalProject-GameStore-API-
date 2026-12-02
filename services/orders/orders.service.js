@@ -96,7 +96,7 @@ export const checkoutService = async (userID, items) => {
         };
     });
 
-     let createdOrders;
+    let createdOrders;
 
     try {
         createdOrders = await orderDal.checkout(orders);
@@ -117,5 +117,17 @@ export const checkoutService = async (userID, items) => {
         status: 201,
         message: msg,
         orders: createdOrders
+    };
+};
+export const getOrdersByUserIDService = async (userID) => {
+    const orders = await orderDal.getOrdersByUserID(userID);
+
+    const msg = `Found ${orders.length} orders`;
+    logger.info(msg);
+
+    return {
+        status: 200,
+        message: msg,
+        orders
     };
 };

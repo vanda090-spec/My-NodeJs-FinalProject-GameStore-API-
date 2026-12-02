@@ -17,7 +17,11 @@ export const orderDal = {
             },
         ]
     }),
-
+    getOrdersByUserID: (userID) => Order.findAll({
+        where: { userID: userID },
+        include: [Games],
+        order: [["OrderDate", "DESC"]]
+    }),
     getOrderByID: (orderID) => Order.findByPk(orderID, {
         include: [
             {

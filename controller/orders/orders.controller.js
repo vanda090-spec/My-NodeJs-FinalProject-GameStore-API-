@@ -1,4 +1,4 @@
-import { getAllOrdersService, getOrderByIDService, postNewOrderService, updateOrderService, deleteOrderByIDService ,checkoutService} from "../../services/orders/orders.service.js";
+import { getAllOrdersService, getOrderByIDService, postNewOrderService, updateOrderService, deleteOrderByIDService ,checkoutService, getOrdersByUserIDService} from "../../services/orders/orders.service.js";
 import { dateTimeFormater_il } from "../../utils/dateTimeFormater_il.js";
 
 export const getAllOrders = async (req, res) => {
@@ -77,6 +77,20 @@ export const checkout = async (req, res) => {
         const { items } = req.body;
 
         const response = await checkoutService(userID, items);
+        const { status, ...data } = response;
+
+        res.status(status).json(data);
+    } catch (err) {
+        res.status(err.status || 500).json({
+            message: err.status ? err.message : "Internal server error"
+        });
+    }
+};
+export const getMyOrders = async (req, res) => {
+    try {
+        const { userID } = req.user;
+
+        const response = await getOrdersByUserIDService(userID);
         const { status, ...data } = response;
 
         res.status(status).json(data);
