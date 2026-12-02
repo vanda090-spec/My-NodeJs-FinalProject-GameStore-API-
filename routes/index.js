@@ -12,7 +12,7 @@ export const router=Router();
 router.use('/users/info',validateToken,usersInfoRoutes);
 router.use('/users/auth',usersAuthRoutes);
 router.use('/workers',validateToken,workersRoutes);
-router.use('/games',validateToken,gamesRoutes);
+router.use('/games',gamesRoutes);
 router.use('/orders',validateToken,ordersRoutes);
 
 
