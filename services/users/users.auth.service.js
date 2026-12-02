@@ -41,6 +41,11 @@ export const logUserService = async (userName, userPassword) => {
 };
 
 export const registerUserService = async (userData) => {
+    const existingUser = await userDal.getUserByEmail(userData.userEmail);
+
+if (existingUser) {
+    throw { status: 409, message: "Email already exists" };
+}
 
     userData.userPassword = await hashPassword(userData.userPassword);
 

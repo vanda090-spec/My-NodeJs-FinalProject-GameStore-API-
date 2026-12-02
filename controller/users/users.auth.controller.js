@@ -4,8 +4,8 @@ export const logUser = async (req, res) => {
     try {
 
         const { userName, userPassword } = req.body;
-        
-        const response = await logUserService(userName,userPassword);
+
+        const response = await logUserService(userName, userPassword);
 
         const { status, ...data } = response
 
@@ -29,8 +29,9 @@ export const regUser = async (req, res) => {
         res.status(status).json(data)
 
     } catch (err) {
-
-        res.status(err.status || 500).json(err.message);
+        res.status(err.status || 500).json({
+            message: err.status ? err.message : "Internal server error"
+        });
     }
 }
 
@@ -56,9 +57,9 @@ export const updatePassword = async (req, res) => {
 export const resetPassword = async (req, res) => {
     try {
 
-        const { userID,newPassword } = req.body;
+        const { userID, newPassword } = req.body;
 
-        const response = await userResetService(userID,newPassword);
+        const response = await userResetService(userID, newPassword);
 
         const { status, ...data } = response
 
