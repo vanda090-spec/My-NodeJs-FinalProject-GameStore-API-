@@ -1,4 +1,4 @@
-import {Worker} from "../../models/workers/workers.model.js";
+import { Worker } from "../../models/workers/workers.model.js";
 
 export const workerDal = {
     getAllworkers: () => Worker.findAll(),
@@ -24,5 +24,11 @@ export const workerDal = {
                 WorkerID: workerID
             }
         });
-    }
+    },
+    getWorkerByEmail: (workerEmail) => Worker.findOne({
+        where: {
+            WorkerEmail: workerEmail
+        }
+    }),
+
 };

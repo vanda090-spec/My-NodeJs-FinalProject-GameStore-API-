@@ -1,20 +1,21 @@
 import { Router } from "express";
-import { getAllOrders, getOrderByID, postNewOrder, updateOrder, deleteOrderByID, checkout, getMyOrders } from "../../controller/orders/orders.controller.js";
 
+import { getAllOrders, getOrderByID,  updateOrder, deleteOrderByID, checkout, getMyOrders } from "../../controller/orders/orders.controller.js";
+
+import { validateRole } from "../../middleware/validateRole.js";
 
 export const router = Router();
 
-router.get('/', getAllOrders);
-router.get('/me', getMyOrders);
-router.get('/:orderID', getOrderByID);
+router.get('/', validateRole("employee", "admin"), getAllOrders);
 
-router.post('/', postNewOrder);
-router.post('/checkout', checkout);
+router.get('/me', validateRole("customer"), getMyOrders);
 
-router.put('/:orderID', updateOrder);
+router.get('/:orderID', validateRole("employee", "admin"), getOrderByID);
 
-router.delete('/:orderID', deleteOrderByID);
+router.post('/checkout', validateRole("customer"), checkout);
 
+router.put('/:orderID', validateRole("admin"), updateOrder);
 
+router.delete('/:orderID', validateRole("admin"), deleteOrderByID);
 
 export default router;

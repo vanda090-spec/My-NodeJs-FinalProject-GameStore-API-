@@ -101,9 +101,11 @@ namespace StoreDB
                             mysqlCommand.CommandText = "create table Workers" +
                                 "(WorkerID int identity(1,1) primary key," +
                                 "WorkerName nvarchar(100) not null," +
-                                "WorkerRole nvarchar(100)," +
-                                "WorkerSalary float)";
-                            mysqlConnection.Open();
+                                "WorkerRole nvarchar(100) not null," +
+                                "WorkerSalary float not null," +
+                                "WorkerEmail nvarchar(100) unique not null," +
+                                "WorkerPassword nvarchar(100) not null)";
+                    mysqlConnection.Open();
                             int message = mysqlCommand.ExecuteNonQuery();
                             Console.WriteLine(message + " row affected");
                             mysqlConnection.Close();
@@ -133,21 +135,21 @@ namespace StoreDB
                     SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
                     SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
                     mysqlCommand.CommandText = "create table Orders" +
-                        "(OrderID int identity(1,1) primary key," +
-                        "UserID int ," +
-                        "GameID int ," +
-                        "OrderCount int, " +
-                        "OrderDate datetime default getdate() ," +
-                        "WorkerID int ," +
-                        "constraint FK_Orders_Games " +
-                        "foreign key (GameID) " +
-                        "references Games(GameID) ," +
-                        "constraint FK_Orders_Workers " +
-                        "foreign key (WorkerID) " +
-                        "references Workers(WorkerID) ," +
-                        "constraint FK_Orders_Users " +
-                        "foreign key(UserID)" +
-                        "references Users(UserID));";
+                         "(OrderID int identity(1,1) primary key," +
+                         "UserID int not null," +
+                         "GameID int not null," +
+                         "OrderCount int not null check (OrderCount > 0)," +
+                         "OrderDate datetime not null default getdate()," +
+                         "WorkerID int null," +
+                         "constraint FK_Orders_Games " +
+                         "foreign key (GameID) " +
+                         "references Games(GameID)," +
+                         "constraint FK_Orders_Workers " +
+                         "foreign key (WorkerID) " +
+                         "references Workers(WorkerID)," +
+                         "constraint FK_Orders_Users " +
+                         "foreign key (UserID) " +
+                         "references Users(UserID));";
                     mysqlConnection.Open();
                     int message = mysqlCommand.ExecuteNonQuery();
                     Console.WriteLine(message + " row affected");
@@ -155,6 +157,53 @@ namespace StoreDB
 
                 }  
                 
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+        public static void CreateAdmin()
+        {
+            Console.Write("Enter admin email: ");
+            string email = Console.ReadLine();
+
+            Console.Write("Enter admin password: ");
+            string password = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(password) ||   password.Length < 6 || Encoding.UTF8.GetByteCount(password) > 72)
+            {
+                Console.WriteLine("Invalid password");
+                return;
+            }
+            string passwordHash = BCrypt.Net.BCrypt.HashPassword(password, 10);
+
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(
+                    MyDataBaseConnection +
+                    "database=ChenGameStore;Integrated Security=SSPI;"))
+                {
+                    SqlCommand command = connection.CreateCommand();
+
+                    command.CommandText =
+                        "insert into Workers " +
+                        "(WorkerName, WorkerRole, WorkerSalary, " +
+                        "WorkerEmail, WorkerPassword) " +
+                        "values (@name, @role, @salary, @email, @password)";
+
+                    command.Parameters.AddWithValue("@name", "Ella");
+                    command.Parameters.AddWithValue("@role", "Store manager");
+                    command.Parameters.AddWithValue("@salary", 18000);
+                    command.Parameters.AddWithValue("@email", email);
+                    command.Parameters.AddWithValue("@password", passwordHash);
+
+                    connection.Open();
+                    command.ExecuteNonQuery();
+
+                    Console.WriteLine("Admin created successfully");
+                }
             }
             catch (Exception ex)
             {
@@ -230,138 +279,30 @@ namespace StoreDB
             {
                 Console.WriteLine(ex.Message);
             }
-        } 
+        }
         public static void InsertIntoTable()
         {
-           
-                try
-                {
-                    SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
-                    SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                    mysqlCommand.CommandText = "insert into Games (GameName,GamePrice,GameCategory) " +
-                        "values" +
-                        "('The Isle',73.95,'Survival')," +
-                        "('SCUM',67.98,'Survival')," +
-                        "('Rust',145.00,'Survival')," +
-                        "('Battlefield',299.00,'Action')," +
-                        "('Squad',189.95,'Action')," +
-                        "('Arma 3',284.95,'Action')," +
-                        "('Guild Wars',73.99,'MMORPG')," +
-                        "('V Rising',131.95,'MMORPG')," +
-                        "('Diablo IV',201.00,'MMORPG');";
-                    mysqlConnection.Open();
-                    int message = mysqlCommand.ExecuteNonQuery();
-                    Console.WriteLine(message + " row affected");
-                    mysqlConnection.Close();
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.Message);
-                }
-                try
-                {
-                    SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
-                    SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                    mysqlCommand.CommandText = "insert into Workers (WorkerName,WorkerRole,WorkerSalary) values" +
-                        "('Ella','Store manager',18000)," +
-                        "('Gabriel','Manager',15000)," +
-                        "('Dana','Cashier',11000)," +
-                        "('Tali','Cashier',11000)," +
-                        "('Avi','Seller',12000)," +
-                        "('Mishel','Seller',12000);";
-                    mysqlConnection.Open();
-                    int message = mysqlCommand.ExecuteNonQuery();
-                    Console.WriteLine(message + " row affected");
-                    mysqlConnection.Close();
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.Message);
-                }
             try
             {
-                SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
-                SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                mysqlCommand.CommandText = "insert into Users" +
-                    "\n(UserName,UserPassword,UserEmail,UserPhone,UserCountry)" +
-                    "\nvalues" +
-                    "\n('Chen','123456','chen@gmail.com','0501234567','Israel')," +
-                    "\n('Daniel','123456','daniel@gmail.com','0502345678','Israel')," +
-                    "\n('Noa','123456','noa@gmail.com','0503456789','Israel')," +
-                    "\n('Eden','123456','eden@gmail.com','0504567890','Israel')," +
-                    "\n('Maya','123456','maya@gmail.com','0505678901','Israel')," +
-                    "\n('Lior','123456','lior@gmail.com','0506789012','Israel');";
-                mysqlConnection.Open();
-                int message = mysqlCommand.ExecuteNonQuery();
-                Console.WriteLine(message + " row affected");
-                mysqlConnection.Close();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
+                SqlConnection mysqlConnection = new SqlConnection(
+                    MyDataBaseConnection +
+                    "database=ChenGameStore;Integrated Security=SSPI;");
 
-
-            try
-            {
-                SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
                 SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                mysqlCommand.CommandText = "insert into Orders (GameID,UserID,OrderCount,OrderDate,WorkerID)values" +
-                    "\n(1,1,2,'2025-01-03',1)," +
-                    "\n(2,2,4,'2025-01-03',1)," +
-                    "\n(3,3,5,'2025-01-03',1)," +
-                    "\n(4,1,4,'2025-12-08',1)," +
-                    "\n(5,2,6,'2025-12-08',1)," +
-                    "\n(6,3,10,'2025-12-08',1)," +
-                    "\n(1,1,3,'2025-04-03',1)," +
-                    "\n(2,2,2,'2025-04-03',1)," +
-                    "\n(3,3,6,'2025-04-03',1)," +
-                    "\n(4,1,2,'2025-05-17',2)," +
-                    "\n(5,2,5,'2025-05-17',2)," +
-                    "\n(6,3,7,'2025-05-17',2)," +
-                    "\n(1,1,9,'2025-05-06',2)," +
-                    "\n(2,2,8,'2025-05-06',2)," +
-                    "\n(3,3,10,'2025-05-06',2)," +
-                    "\n(4,1,5,'2025-07-09',2)," +
-                    "\n(5,2,4,'2025-07-09',2)," +
-                    "\n(6,3,3,'2025-07-09',2)," +
-                    "\n(1,1,16,'2025-08-20',3), " +
-                    "\n(2,2,15,'2025-08-20',3)," +
-                    "\n(3,3,11,'2025-08-20',3)," +
-                    "\n(4,1,11,'2025-07-19',3), " +
-                    "\n(5,2,12,'2025-07-19',3)," +
-                    "\n(6,3,16,'2025-07-19',3)," +
-                    "\n(1,1,17,'2025-12-30',3)," +
-                    "\n(2,2,12,'2025-12-30',3), " +
-                    "\n(3,3,14,'2025-12-30',3)," +
-                    "\n(4,1,15,'2025-06-09',4)," +
-                    "\n(5,2,14,'2025-06-09',4)," +
-                    "\n(6,3,12,'2025-06-09',4)," +
-                    "\n(1,1,13,'2025-02-10',4)," +
-                    "\n(2,2,18,'2025-02-10',4)," +
-                    "\n(3,3,19,'2025-02-10',4)," +
-                    "\n(4,1,17,'2025-03-11',4)," +
-                    "\n(5,2,16,'2025-03-11',4)," +
-                    "\n(6,3,12,'2025-03-11',4)," +
-                    "\n(1,1,40,'2025-06-18',5)," +
-                    "\n(2,2,32,'2025-06-18',5)," +
-                    "\n(3,3,50,'2025-06-18',5)," +
-                    "\n(4,1,45,'2025-06-18',5)," +
-                    "\n(5,2,35,'2025-04-21',5)," +
-                    "\n(6,3,27,'2025-04-21',5)," +
-                    "\n(1,1,49,'2025-01-30',5)," +
-                    "\n(2,2,55,'2025-01-30',5)," +
-                    "\n(3,3,36,'2025-01-30',5), " +
-                    "\n(4,1,63,'2025-03-19',6)," +
-                    "\n(5,2,76,'2025-03-19',6)," +
-                    "\n(6,3,85,'2025-03-19',6), " +
-                    "\n(1,1,49,'2025-05-25',6)," +
-                    "\n(2,2,55,'2025-05-25',6)," +
-                    "\n(3,3,32,'2025-05-25',6)," +
-                    "\n(4,1,15,'2025-06-16',6), " +
-                    "\n(5,2,10,'2025-06-16',6)," +
-                    "\n(6,3,5,'2025-06-16',6);" +
-                    "\n";
+
+                mysqlCommand.CommandText =
+                    "insert into Games (GameName,GamePrice,GameCategory) " +
+                    "values" +
+                    "('The Isle',73.95,'Survival')," +
+                    "('SCUM',67.98,'Survival')," +
+                    "('Rust',145.00,'Survival')," +
+                    "('Battlefield',299.00,'Action')," +
+                    "('Squad',189.95,'Action')," +
+                    "('Arma 3',284.95,'Action')," +
+                    "('Guild Wars',73.99,'MMORPG')," +
+                    "('V Rising',131.95,'MMORPG')," +
+                    "('Diablo IV',201.00,'MMORPG');";
+
                 mysqlConnection.Open();
                 int message = mysqlCommand.ExecuteNonQuery();
                 Console.WriteLine(message + " row affected");
@@ -571,8 +512,8 @@ namespace StoreDB
                         mysqlCommand.CommandText = "select * from Users";
                         mysqlConnection.Open();
                         SqlDataReader mysqlDataReader = mysqlCommand.ExecuteReader();
-                        Console.WriteLine("{0,-8}{1,-10}{2,-12}{3,-15}{4,-15}",
-                            "UserID", "UserName", "UserPassword" ,"UserEmail", "UserPhone", "UserCountry");
+                        Console.WriteLine("{0,-8}{1,-10}{2,-25}{3,-15}{4,-15}",
+                        "UserID", "UserName", "UserEmail", "UserPhone", "UserCountry");
                         Console.WriteLine("============================================================================================");
                         while (mysqlDataReader.Read())
                         {
@@ -878,7 +819,7 @@ namespace StoreDB
                     "\nGames.GameName" +
                     "\nfrom Orders " +
                     "inner join Users on Orders.UserID=Users.UserID" +
-                    "\ninner join Workers on Orders.WorkerID=Workers.WorkerID" +
+                   "\nleft join Workers on Orders.WorkerID=Workers.WorkerID" + 
                     "\ninner join Games on Orders.GameID=Games.GameID";
                 mysqlConnection.Open();
                 SqlDataReader mysqlDataReader = mysqlCommand.ExecuteReader();
@@ -1044,6 +985,7 @@ namespace StoreDB
                 Console.WriteLine("6.Show Tables: ");
                 Console.WriteLine("7.Insert Table options: ");
                 Console.WriteLine("8.Update Table options: ");
+                Console.WriteLine("9.Create Admin:");
                 Console.WriteLine("10.Join Tables:");
                 Console.WriteLine("11.Count Orders:");
                 Console.WriteLine("12.Exit");
@@ -1084,6 +1026,9 @@ namespace StoreDB
                         break;
                     case 8:
                         UpdateTableByID();
+                        break;
+                    case 9:
+                        CreateAdmin();
                         break;
                     case 10:
                         JoinTables();

@@ -30,7 +30,8 @@ export const logUserService = async (userName, userPassword) => {
     const token = createToken(
         {
             userID: user.userID,
-            userName: user.userName
+            userName: user.userName,
+            role: "customer"
         },
         {
             expiresIn: "1h"

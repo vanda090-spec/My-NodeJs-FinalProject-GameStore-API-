@@ -6,12 +6,13 @@ import gamesRoutes from "../routes/games/games.js";
 import ordersRoutes from "../routes/orders/orders.js";
 import {validateToken} from "../middleware/validateToken.js";
 
+
 export const router=Router();
 
 
 router.use('/users/info',validateToken,usersInfoRoutes);
 router.use('/users/auth',usersAuthRoutes);
-router.use('/workers',validateToken,workersRoutes);
+router.use('/workers', workersRoutes);
 router.use('/games',gamesRoutes);
 router.use('/orders',validateToken,ordersRoutes);
 

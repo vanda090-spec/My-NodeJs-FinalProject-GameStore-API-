@@ -1,4 +1,4 @@
-import { getAllWorkersService, getWorkerByIdService, postNewWorkerService,updateWorkerService, deleteWorkerByIdService } from "../../services/workers/workers.service.js";
+import { getAllWorkersService, getWorkerByIdService, postNewWorkerService,updateWorkerService, deleteWorkerByIdService,loginWorkerService } from "../../services/workers/workers.service.js";
 
 export const getAllworkers = async (req, res) => {
     try {
@@ -70,3 +70,24 @@ export const deleteWorkerByID=async(req,res)=>{
         res.status(err.status || 500).json(err.message);
     }
 }
+export const loginWorker = async (req, res) => {
+    try {
+        const { WorkerEmail, WorkerPassword } = req.body;
+
+        const response = await loginWorkerService(
+            WorkerEmail,
+            WorkerPassword
+        );
+
+        const { status, ...data } = response;
+
+        res.status(status).json(data);
+
+    } catch (err) {
+        res.status(err.status || 500).json({
+            message: err.status
+                ? err.message
+                : "Internal server error"
+        });
+    }
+};
