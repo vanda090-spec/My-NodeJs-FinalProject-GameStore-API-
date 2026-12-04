@@ -3,17 +3,14 @@ import { createLogger } from "../../utils/logger.js";
 
 const logger = createLogger('Orders')
 
-export const getAllOrdersService = async () => {
 
+
+export const getAllOrdersService = async () => {
     const orders = await orderDal.getAllOrder();
 
-    if (!orders || orders.length == 0) {
-        const msg = "No orders found";
-        logger.warn(msg);
-        throw { status: 404, message: msg };
-    }
     const msg = `Found ${orders.length} orders`;
     logger.info(msg);
+
     return { status: 200, message: msg, orders }
 }
 
@@ -26,8 +23,10 @@ export const getOrderByIDService = async (orderID) => {
         logger.warn(msg);
         throw { status: 404, message: msg };
     }
-    const msg = `Order ID found:${orderID}`;
+
+    const msg = `Order ${orderID} found`;
     logger.info(msg);
+
     return { status: 200, message: msg, order };
 }
 
