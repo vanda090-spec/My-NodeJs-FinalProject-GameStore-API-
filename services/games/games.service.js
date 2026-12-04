@@ -12,7 +12,7 @@ export const getAllGamesService = async () => {
     }
     const msg = `Found ${gameList.length} games`;
     logger.info(msg);
-    return { status: 200, games:gameList };
+    return { status: 200, games: gameList };
 }
 
 export const getGamesByIDService = async (gameID) => {
@@ -51,16 +51,27 @@ export const updateGameService = async (gameID, gameData) => {
     logger.info(msg);
     return { status: 200, message: msg, updatedGame };
 }
-
 export const deleteGameByIDService = async (gameID) => {
     const gameId = await gameDal.getGamesByID(gameID);
+
     if (!gameId) {
         const msg = `Game ${gameID} not found`;
-        logger.warn(msg)
+        logger.warn(msg);
         throw { status: 404, message: msg };
     }
-    await gameDal.deleteGameByID(gameID);
+
+    try {
+        await gameDal.deleteGameByID(gameID);
+    } catch (error) {
+        if (error.name === "SequelizeForeignKeyConstraintError") {
+            const msg = "Cannot delete a game associated with existing orders";
+            logger.warn(msg);
+            throw { status: 409, message: msg };
+        }
+        throw error;
+    }
+
     const msg = `Game ${gameID} has been deleted`;
     logger.info(msg);
-    return { status: 200, message:msg };
+    return { status: 200, message: msg };
 }

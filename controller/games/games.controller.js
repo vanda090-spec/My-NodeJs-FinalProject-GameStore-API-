@@ -1,5 +1,5 @@
 import { getAllGamesService, getGamesByIDService, postNewGameService, updateGameService, deleteGameByIDService } from "../../services/games/games.service.js";
-import {getLiveGamesService,gamesByPlatformService,gamesByCategoryService,gamesByReleaseDateService,gamesByFilterService ,gamesByDetailsService,liveGiveawaysService, latestNewsService} from '../../services/games/games.externalApi.service.js';
+import { getLiveGamesService, gamesByPlatformService, gamesByCategoryService, gamesByReleaseDateService, gamesByFilterService, gamesByDetailsService, liveGiveawaysService, latestNewsService } from '../../services/games/games.externalApi.service.js';
 import { dateTimeFormater_il } from "../../utils/dateTimeFormater_il.js";
 
 export const getAllGames = async (req, res) => {
@@ -58,17 +58,17 @@ export const gamesByCategory = async (req, res) => {
 
 }
 
-export const gamesByReleaseDate=async(req,res)=>{
- try{
-    const api="https://www.mmobomb.com/api1/games?sort-by=alphabetical";
-    const response = await gamesByReleaseDateService(api);
+export const gamesByReleaseDate = async (req, res) => {
+    try {
+        const api = "https://www.mmobomb.com/api1/games?sort-by=alphabetical";
+        const response = await gamesByReleaseDateService(api);
 
-    const {status,...data}=response;
-    res.status(status).json(data);
- }
- catch(err){
-    res.status(err.status||500).json(err.message);
- }
+        const { status, ...data } = response;
+        res.status(status).json(data);
+    }
+    catch (err) {
+        res.status(err.status || 500).json(err.message);
+    }
 }
 
 export const gamesByFilter = async (req, res) => {
@@ -84,41 +84,41 @@ export const gamesByFilter = async (req, res) => {
     }
 }
 
-export const gamesByDetails=async (req,res)=>{
-    try{
-        const api="https://www.mmobomb.com/api1/game?id=452";
+export const gamesByDetails = async (req, res) => {
+    try {
+        const api = "https://www.mmobomb.com/api1/game?id=452";
         const response = await gamesByDetailsService(api);
 
-        const {status,...data}=response;
+        const { status, ...data } = response;
         res.status(status).json(data);
     }
-    catch(err){
+    catch (err) {
         res.status(err.status || 500).json(err.message);
     }
 }
 
-export const liveGiveaways=async (req,res) =>{
-    try{
-        const api="https://www.mmobomb.com/api1/giveaways";
-        const response=await liveGiveawaysService(api);
-
-        const {status,...data}=response;
-        res.status(status).json(data);
-    }
-    catch(err){
-        res.status(err.status || 500).json(err.message);
-    }
-}
-
-export const latestNews=async (req,res)=>{
+export const liveGiveaways = async (req, res) => {
     try {
-        const api="https://www.mmobomb.com/api1/latestnews";
+        const api = "https://www.mmobomb.com/api1/giveaways";
+        const response = await liveGiveawaysService(api);
+
+        const { status, ...data } = response;
+        res.status(status).json(data);
+    }
+    catch (err) {
+        res.status(err.status || 500).json(err.message);
+    }
+}
+
+export const latestNews = async (req, res) => {
+    try {
+        const api = "https://www.mmobomb.com/api1/latestnews";
         const response = await latestNewsService(api);
 
-        const {status,...data}=response;
+        const { status, ...data } = response;
         res.status(status).json(data);
     }
-    catch(err){
+    catch (err) {
         res.status(err.status || 500).json(err.message);
     }
 }
@@ -129,9 +129,10 @@ export const getGamesByID = async (req, res) => {
 
         const response = await getGamesByIDService(gameID);
 
-        const { status,...data } = response;
+        const { status, ...data } = response;
 
-         const fixedGame = {...data,
+        const fixedGame = {
+            ...data,
             gameDate: dateTimeFormater_il.formatDate(data.gameId.GameDateAdded),
             gameTime: dateTimeFormater_il.formatTime(data.gameId.GameDateAdded)
         };
@@ -181,6 +182,8 @@ export const deleteGameByID = async (req, res) => {
 
         res.status(status).json(data);
     } catch (err) {
-        res.status(err.status || 500).json(err.message)
+        res.status(err.status || 500).json({
+            message: err.status ? err.message : "Internal server error"
+        });
     }
 }
