@@ -9,7 +9,9 @@ export const isValid = (req, res, next) => {
         next();
 
     } catch (err) {
-        res.status(err.status || 500).json(err.message);
+        res.status(err.status || 500).json({
+            message: err.message
+        });
     }
 }
 export default isValid;
