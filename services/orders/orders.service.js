@@ -42,8 +42,18 @@ export const postNewOrderService = async (orderData) => {
     logger.info(msg);
     return { status: 201, message: msg, order }
 }
-
 export const updateOrderService = async (orderID, orderData) => {
+
+
+    const fields = Object.keys(orderData);
+
+
+    if (fields.length !== 1 || fields[0] !== "WorkerID") {
+        throw {
+            status: 400,
+            message: "Only WorkerID can be updated"
+        };
+    }
 
     const order = await orderDal.getOrderByID(orderID);
     if (!order) {
@@ -51,6 +61,7 @@ export const updateOrderService = async (orderID, orderData) => {
         logger.warn(msg);
         throw { status: 404, message: msg };
     }
+
     const updatedOrder = await orderDal.updateOrder(orderID, orderData);
     const msg = `Updated order: ${orderID}`;
     logger.info(msg);

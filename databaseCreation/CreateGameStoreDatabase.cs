@@ -10,7 +10,7 @@ using System.Web;
 
 
 namespace StoreDB
-{  
+{
     internal class Program
     {
         public static string MyDataBaseConnection = "server=localhost\\SQLEXPRESS;";
@@ -18,7 +18,7 @@ namespace StoreDB
         {
             try
             {
-                SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection +"Integrated Security=SSPI;");
+                SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "Integrated Security=SSPI;");
                 SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
                 mysqlCommand.CommandText = "create database ChenGameStore";
                 mysqlConnection.Open();
@@ -35,7 +35,7 @@ namespace StoreDB
                 SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "Integrated Security=SSPI;");
                 SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
                 mysqlCommand.CommandText = "if not exists (select * from sys.server_principals where name = 'YOUR_USERNAME')\r" +
-                    "\nbegin\r" +           
+                    "\nbegin\r" +
                     "\ncreate login YOUR_USERNAME with password =  'YOUR_PASSWORD', check_policy = off;" +
                     "\nend\r\n\r\nuse chengamestore;" +
                     "\n" +
@@ -77,40 +77,41 @@ namespace StoreDB
         {
             try
             {
-                
-                   
-                        {
-                            SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection+"database=ChenGameStore;Integrated Security=SSPI;");
-                            SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                            mysqlCommand.CommandText = "create table Games" +
-                                "(GameID int identity(1,1) primary key," +
-                                "GameName nvarchar(100) not null," +
-                                "GamePrice float," +
-                                "GameCategory nvarchar(100)," +
-                                "GameDateAdded datetime default getdate() );";
-                            mysqlConnection.Open();
-                            int message = mysqlCommand.ExecuteNonQuery();
-                            Console.WriteLine(message + " row affected");
-                            mysqlConnection.Close();
-                            
-                        }
-                   
-                        {
-                            SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
-                            SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                            mysqlCommand.CommandText = "create table Workers" +
-                                "(WorkerID int identity(1,1) primary key," +
-                                "WorkerName nvarchar(100) not null," +
-                                "WorkerRole nvarchar(100) not null," +
-                                "WorkerSalary float not null," +
-                                "WorkerEmail nvarchar(100) unique not null," +
-                                "WorkerPassword nvarchar(100) not null)";
+
+
+                {
+                    SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
+                    SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
+                    mysqlCommand.CommandText = "create table Games" +
+                        "(GameID int identity(1,1) primary key," +
+                        "GameName nvarchar(100) not null," +
+                        "GamePrice float," +
+                        "GameCategory nvarchar(100)," +
+                        "GameDateAdded datetime default getdate()," +
+                        "GameStock int not null default 0 check (GameStock >= 0));";
                     mysqlConnection.Open();
-                            int message = mysqlCommand.ExecuteNonQuery();
-                            Console.WriteLine(message + " row affected");
-                            mysqlConnection.Close();
-                           
-                        }
+                    int message = mysqlCommand.ExecuteNonQuery();
+                    Console.WriteLine(message + " row affected");
+                    mysqlConnection.Close();
+
+                }
+
+                {
+                    SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
+                    SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
+                    mysqlCommand.CommandText = "create table Workers" +
+                        "(WorkerID int identity(1,1) primary key," +
+                        "WorkerName nvarchar(100) not null," +
+                        "WorkerRole nvarchar(100) not null," +
+                        "WorkerSalary float not null," +
+                        "WorkerEmail nvarchar(100) unique not null," +
+                        "WorkerPassword nvarchar(100) not null)";
+                    mysqlConnection.Open();
+                    int message = mysqlCommand.ExecuteNonQuery();
+                    Console.WriteLine(message + " row affected");
+                    mysqlConnection.Close();
+
+                }
 
                 {
                     SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
@@ -155,8 +156,8 @@ namespace StoreDB
                     Console.WriteLine(message + " row affected");
                     mysqlConnection.Close();
 
-                }  
-                
+                }
+
             }
             catch (Exception ex)
             {
@@ -171,7 +172,7 @@ namespace StoreDB
             Console.Write("Enter admin password: ");
             string password = Console.ReadLine();
 
-            if (string.IsNullOrWhiteSpace(password) ||   password.Length < 6 || Encoding.UTF8.GetByteCount(password) > 72)
+            if (string.IsNullOrWhiteSpace(password) || password.Length < 6 || Encoding.UTF8.GetByteCount(password) > 72)
             {
                 Console.WriteLine("Invalid password");
                 return;
@@ -193,7 +194,7 @@ namespace StoreDB
                         "WorkerEmail, WorkerPassword) " +
                         "values (@name, @role, @salary, @email, @password)";
 
-                    command.Parameters.AddWithValue("@name", "Ella");
+                    command.Parameters.AddWithValue("@name", "Chen");
                     command.Parameters.AddWithValue("@role", "Store manager");
                     command.Parameters.AddWithValue("@salary", 18000);
                     command.Parameters.AddWithValue("@email", email);
@@ -291,17 +292,18 @@ namespace StoreDB
                 SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
 
                 mysqlCommand.CommandText =
-                    "insert into Games (GameName,GamePrice,GameCategory) " +
-                    "values" +
-                    "('The Isle',73.95,'Survival')," +
-                    "('SCUM',67.98,'Survival')," +
-                    "('Rust',145.00,'Survival')," +
-                    "('Battlefield',299.00,'Action')," +
-                    "('Squad',189.95,'Action')," +
-                    "('Arma 3',284.95,'Action')," +
-                    "('Guild Wars',73.99,'MMORPG')," +
-                    "('V Rising',131.95,'MMORPG')," +
-                    "('Diablo IV',201.00,'MMORPG');";
+                    "insert into Games (GameName,GamePrice,GameCategory,GameStock) " +
+                     "values" +
+                     "('The Isle',73.95,'Survival',50)," +
+                      "('SCUM',67.98,'Survival',50)," +
+                      "('Rust',145.00,'Survival',50)," +
+                       "('Battlefield',299.00,'Action',50)," +
+                     "('Squad',189.95,'Action',50)," +
+                     "('Arma 3',284.95,'Action',50)," +
+                     "('Guild Wars',73.99,'MMORPG',50)," +
+                        "('V Rising',131.95,'MMORPG',50)," +
+                     "('Diablo IV',201.00,'MMORPG',50)," +
+                    "('arc-raiders',39.99,'Action',50);";
 
                 mysqlConnection.Open();
                 int message = mysqlCommand.ExecuteNonQuery();
@@ -324,7 +326,7 @@ namespace StoreDB
                         int id = int.Parse(Console.ReadLine());
                         SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
                         SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                        mysqlCommand.CommandText = "delete from Games where GameID="+id+"";
+                        mysqlCommand.CommandText = "delete from Games where GameID=" + id + "";
                         mysqlConnection.Open();
                         int message = mysqlCommand.ExecuteNonQuery();
                         Console.WriteLine(message + " row affected");
@@ -335,25 +337,25 @@ namespace StoreDB
                         Console.WriteLine(ex.Message);
                     }
                     break;
-            
-            case 2:
-                try
-                {
+
+                case 2:
+                    try
+                    {
                         Console.WriteLine("Enter Worker ID:");
                         int id = int.Parse(Console.ReadLine());
                         SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
                         SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                    mysqlCommand.CommandText = "delete from Workers where WorkerID="+id+"";
-                    mysqlConnection.Open();
-                    int message = mysqlCommand.ExecuteNonQuery();
-                    Console.WriteLine(message + " row affected");
-                    mysqlConnection.Close();
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.Message);
-                }
-                break;
+                        mysqlCommand.CommandText = "delete from Workers where WorkerID=" + id + "";
+                        mysqlConnection.Open();
+                        int message = mysqlCommand.ExecuteNonQuery();
+                        Console.WriteLine(message + " row affected");
+                        mysqlConnection.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
+                    break;
 
                 case 3:
                     try
@@ -362,7 +364,7 @@ namespace StoreDB
                         int id = int.Parse(Console.ReadLine());
                         SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
                         SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                        mysqlCommand.CommandText = "delete from Orders where OrderID="+id+"";
+                        mysqlCommand.CommandText = "delete from Orders where OrderID=" + id + "";
                         mysqlConnection.Open();
                         int message = mysqlCommand.ExecuteNonQuery();
                         Console.WriteLine(message + " row affected");
@@ -392,17 +394,20 @@ namespace StoreDB
                         mysqlCommand.CommandText = "select * from Games";
                         mysqlConnection.Open();
                         SqlDataReader mysqlDataReader = mysqlCommand.ExecuteReader();
-                        Console.WriteLine("{0,-5}{1,-45}{2,-12:F}{3,-15} {4,-12}",
-                            "ID", "Name", "Price(NIS)", "Category","Games Date");
-                        Console.WriteLine("============================================================================================");
+                        Console.WriteLine("{0,-5}{1,-45}{2,-12}{3,-15}{4,-22}{5,-10}",
+                        "ID", "Name", "Price($)", "Category", "Games Date", "Stock");
+
+                        Console.WriteLine(new string('=', 109));
+
                         while (mysqlDataReader.Read())
                         {
-                            Console.WriteLine("{0,-5}{1,-45}{2,-12:F}{3,-15}{4,-12}",
+                            Console.WriteLine("{0,-5}{1,-45}{2,-12:F2}{3,-15}{4,-22}{5,-10}",
                                 mysqlDataReader["GameID"],
                                 mysqlDataReader["GameName"],
                                 mysqlDataReader["GamePrice"],
                                 mysqlDataReader["GameCategory"],
-                                ((DateTime)mysqlDataReader["GameDateAdded"]).ToString("yyyy-MM-dd HH:mm:ss"));
+                                ((DateTime)mysqlDataReader["GameDateAdded"]).ToString("yyyy-MM-dd HH:mm:ss"),
+                                mysqlDataReader["GameStock"]);
                         }
                         mysqlDataReader.Close();
                         mysqlConnection.Close();
@@ -448,7 +453,7 @@ namespace StoreDB
                         mysqlConnection.Open();
                         SqlDataReader mysqlDataReader = mysqlCommand.ExecuteReader();
                         Console.WriteLine("{0,-8}{1,-10}{2,-12}{3,-15}{4,-22}{5,-10}",
-                            "OrderID","UserID","GameID","OrderCount","OrderDate","WorkerID");
+                            "OrderID", "UserID", "GameID", "OrderCount", "OrderDate", "WorkerID");
                         Console.WriteLine("=========================================================================");
                         while (mysqlDataReader.Read())
                         {
@@ -479,11 +484,11 @@ namespace StoreDB
                     {
                         SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
                         SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                        mysqlCommand.CommandText = "select * from Orders where OrderDate='"+year+month+day+"';";
+                        mysqlCommand.CommandText = "select * from Orders where OrderDate='" + year + month + day + "';";
                         mysqlConnection.Open();
                         SqlDataReader mysqlDataReader = mysqlCommand.ExecuteReader();
                         Console.WriteLine("{0,-8}{1,-10}{2,-12}{3,-15}{4,-22}{5,-10}",
-                            "OrderID","UserID", "GameID", "OrderCount", "OrderDate", "WorkerID");
+                            "OrderID", "UserID", "GameID", "OrderCount", "OrderDate", "WorkerID");
                         Console.WriteLine("=========================================================================");
                         while (mysqlDataReader.Read())
                         {
@@ -537,7 +542,7 @@ namespace StoreDB
                         Console.WriteLine("Back to menu...");
                         break;
                     }
-            }  
+            }
         }
         public static void UpdateTableByID()
         {
@@ -549,22 +554,23 @@ namespace StoreDB
             {
                 case 1:
                     Console.WriteLine("What do you want to update?\n" +
-                        "1.Game Name\n" +
-                        "2.Game Price\n" +
-                        "3.Game Category\n" +
-                        "4.Back");
+                     "1.Game Name\n" +
+                     "2.Game Price\n" +
+                     "3.Game Category\n" +
+                     "4.Game Stock\n" +
+                     "5.Back");
                     int option1 = int.Parse(Console.ReadLine());
                     if (option1 == 1)
                     {
                         Console.WriteLine("Enter ID:");
                         int id = int.Parse(Console.ReadLine());
                         Console.WriteLine("Enter new game name:");
-                        string str=Console.ReadLine();
+                        string str = Console.ReadLine();
                         try
                         {
                             SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
                             SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                            mysqlCommand.CommandText = "update Games set GameName='"+str+"' where GameID="+id+"";
+                            mysqlCommand.CommandText = "update Games set GameName='" + str + "' where GameID=" + id + "";
                             mysqlConnection.Open();
                             int message = mysqlCommand.ExecuteNonQuery();
                             Console.WriteLine(message + " row affected");
@@ -585,7 +591,7 @@ namespace StoreDB
                         {
                             SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
                             SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                            mysqlCommand.CommandText = "update Games set GamePrice=" +price+" where GameID="+id+"";
+                            mysqlCommand.CommandText = "update Games set GamePrice=" + price + " where GameID=" + id + "";
                             mysqlConnection.Open();
                             int message = mysqlCommand.ExecuteNonQuery();
                             Console.WriteLine(message + " row affected");
@@ -606,7 +612,7 @@ namespace StoreDB
                         {
                             SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
                             SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                            mysqlCommand.CommandText = "update Games set GameCategory='"+str+"' where GameID="+id+"";
+                            mysqlCommand.CommandText = "update Games set GameCategory='" + str + "' where GameID=" + id + "";
                             mysqlConnection.Open();
                             int message = mysqlCommand.ExecuteNonQuery();
                             Console.WriteLine(message + " row affected");
@@ -618,6 +624,58 @@ namespace StoreDB
                         }
                     }
                     if (option1 == 4)
+                    {
+                        Console.WriteLine("Enter ID:");
+
+                        if (!int.TryParse(Console.ReadLine(), out int id) || id <= 0)
+                        {
+                            Console.WriteLine("Invalid game ID!");
+                            return;
+                        }
+
+                        Console.WriteLine("Enter new game stock:");
+
+                        if (!int.TryParse(Console.ReadLine(), out int stock) || stock < 0)
+                        {
+                            Console.WriteLine("Invalid stock!");
+                            return;
+                        }
+
+                        try
+                        {
+                            SqlConnection mysqlConnection = new SqlConnection(
+                                MyDataBaseConnection +
+                                "database=ChenGameStore;Integrated Security=SSPI;");
+
+                            SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
+
+                            mysqlCommand.CommandText =
+                                "UPDATE Games SET GameStock = @stock WHERE GameID = @id";
+
+                            mysqlCommand.Parameters.AddWithValue("@stock", stock);
+                            mysqlCommand.Parameters.AddWithValue("@id", id);
+
+                            mysqlConnection.Open();
+
+                            int message = mysqlCommand.ExecuteNonQuery();
+
+                            if (message == 0)
+                            {
+                                Console.WriteLine("Game not found!");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Stock updated successfully!");
+                            }
+
+                            mysqlConnection.Close();
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine(ex.Message);
+                        }
+                    }
+                    if (option1 == 5)
                     {
                         Console.WriteLine("Back to menu...");
                         return;
@@ -682,7 +740,7 @@ namespace StoreDB
                         {
                             SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
                             SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                            mysqlCommand.CommandText = "update Workers set WorkerSalary=" + newsalary+ " where WorkerID=" + id + "";
+                            mysqlCommand.CommandText = "update Workers set WorkerSalary=" + newsalary + " where WorkerID=" + id + "";
                             mysqlConnection.Open();
                             int message = mysqlCommand.ExecuteNonQuery();
                             Console.WriteLine(message + " row affected");
@@ -698,26 +756,24 @@ namespace StoreDB
                         Console.WriteLine("Back to menu...");
                         return;
                     }
-                    break;         
+                    break;
                 case 3:
                     Console.WriteLine("What do you want to update?\n" +
-                        "1.Game ID\n" +
-                        "2.Order count\n" +
-                        "3.Order date\n" +
-                        "4.Worker ID\n" +
-                        "5.Back");
-                    int option3 = int.Parse(Console.ReadLine()); 
+                        "1.Worker ID\n" +
+                        "2.Back");
+                    int option3 = int.Parse(Console.ReadLine());                
                     if (option3 == 1)
                     {
+
                         Console.WriteLine("Enter ID:");
                         int id = int.Parse(Console.ReadLine());
-                        Console.WriteLine("Enter new game id:");
-                        int gameID = int.Parse(Console.ReadLine());
+                        Console.WriteLine("Enter new worker id:");
+                        int workerID = int.Parse(Console.ReadLine());
                         try
                         {
                             SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
                             SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                            mysqlCommand.CommandText = "update Orders set GameID=" +gameID+" where OrderID=" +id+ "";
+                            mysqlCommand.CommandText = "update Orders set WorkerID=" + workerID + " where OrderID=" + id + "";
                             mysqlConnection.Open();
                             int message = mysqlCommand.ExecuteNonQuery();
                             Console.WriteLine(message + " row affected");
@@ -729,72 +785,6 @@ namespace StoreDB
                         }
                     }
                     if (option3 == 2)
-                    {
-                        Console.WriteLine("Enter ID:");
-                        int id = int.Parse(Console.ReadLine());
-                        Console.WriteLine("Enter new order count:");
-                        int ordersCount = int.Parse(Console.ReadLine());
-                        try
-                        {
-                            SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
-                            SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                            mysqlCommand.CommandText = "update Orders set OrderCount="+ordersCount+" where OrderID=" +id+"";
-                            mysqlConnection.Open();
-                            int message = mysqlCommand.ExecuteNonQuery();
-                            Console.WriteLine(message + " row affected");
-                            mysqlConnection.Close();
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine(ex.Message);
-                        }
-                    }
-                    if (option3 == 3)
-                    {
-
-                        Console.WriteLine("Enter ID:");
-                        int id = int.Parse(Console.ReadLine());
-                        Console.WriteLine("Enter new year\nEnter new month\nEnter new day:");
-                        int year = int.Parse(Console.ReadLine()); int month = int.Parse(Console.ReadLine()); int day = int.Parse(Console.ReadLine());
-                        DateTime orderDate = new DateTime(year,month,day);
-                        try
-                        {
-                            SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
-                            SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                            mysqlCommand.CommandText = "update Orders set OrderDate='" +orderDate.ToString("yyyy-MM-dd")+ "' where OrderID=" +id +"";
-                            mysqlConnection.Open();
-                            int message = mysqlCommand.ExecuteNonQuery();
-                            Console.WriteLine(message + " row affected");
-                            mysqlConnection.Close();
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine(ex.Message);
-                        }
-                    }
-                    if (option3 == 4)
-                    {
-
-                        Console.WriteLine("Enter ID:");
-                        int id = int.Parse(Console.ReadLine()); 
-                        Console.WriteLine("Enter new worker id:");
-                        int workerID = int.Parse(Console.ReadLine());
-                        try
-                        {
-                            SqlConnection mysqlConnection = new SqlConnection(MyDataBaseConnection + "database=ChenGameStore;Integrated Security=SSPI;");
-                            SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
-                            mysqlCommand.CommandText = "update Orders set WorkerID=" +workerID+" where OrderID=" +id +"";
-                            mysqlConnection.Open();
-                            int message = mysqlCommand.ExecuteNonQuery();
-                            Console.WriteLine(message + " row affected");
-                            mysqlConnection.Close();
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine(ex.Message);
-                        }
-                    }
-                    if (option3 == 5)
                     {
                         Console.WriteLine("Back to menu...");
                         return;
@@ -819,7 +809,7 @@ namespace StoreDB
                     "\nGames.GameName" +
                     "\nfrom Orders " +
                     "inner join Users on Orders.UserID=Users.UserID" +
-                   "\nleft join Workers on Orders.WorkerID=Workers.WorkerID" + 
+                   "\nleft join Workers on Orders.WorkerID=Workers.WorkerID" +
                     "\ninner join Games on Orders.GameID=Games.GameID";
                 mysqlConnection.Open();
                 SqlDataReader mysqlDataReader = mysqlCommand.ExecuteReader();
@@ -834,16 +824,16 @@ namespace StoreDB
                                mysqlDataReader["UserName"],
                                mysqlDataReader["WorkerName"],
                                mysqlDataReader["GameName"]);
-                } 
+                }
                 mysqlDataReader.Close();
                 mysqlConnection.Close();
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Console.WriteLine(ex.Message);
             }
         }
-        public static void CountOrders(int num) 
+        public static void CountOrders(int num)
         {
             switch (num)
             {
@@ -918,7 +908,7 @@ namespace StoreDB
                         mysqlConnection.Open();
                         SqlDataReader mysqlDataReader = mysqlCommand.ExecuteReader();
                         Console.WriteLine("{0,11}\t{1,11}",
-                       "GameName"," MinOfOrders");
+                       "GameName", " MinOfOrders");
                         Console.WriteLine("==============================");
                         while (mysqlDataReader.Read())
                         {
@@ -944,14 +934,14 @@ namespace StoreDB
                             "WorkerID," +
                             "Workers.WorkerName," +
                             "sum(Orders.OrderCount) as TotalofSales" +
-                            "\nfrom Orders"+
-                            "\ninner join Workers on Orders.WorkerID=Workers.WorkerID"+
+                            "\nfrom Orders" +
+                            "\ninner join Workers on Orders.WorkerID=Workers.WorkerID" +
                             "\ngroup by Workers.WorkerID,WorkerName" +
                             "\norder by TotalOfSales desc";
                         mysqlConnection.Open();
                         SqlDataReader mysqlDataReader = mysqlCommand.ExecuteReader();
                         Console.WriteLine("{0,-10}{1,-15}{2,-25}",
-                        "WorkerID","WorkerName","TotalOfSales");
+                        "WorkerID", "WorkerName", "TotalOfSales");
                         Console.WriteLine("=======================================");
                         while (mysqlDataReader.Read())
                         {
@@ -967,7 +957,7 @@ namespace StoreDB
                     {
                         Console.WriteLine(ex.Message);
                     }
-                  break;
+                    break;
                 case 5:
                     return;
             }
@@ -992,7 +982,7 @@ namespace StoreDB
                 Console.WriteLine("==============================================");
                 Console.Write("Choose option: ");
                 int options = int.Parse(Console.ReadLine());
-                if(options<1 || options >12)
+                if (options < 1 || options > 12)
                 {
 
                     continue;
@@ -1010,15 +1000,15 @@ namespace StoreDB
                         CreateTable();
                         break;
                     case 4:
-                       
+
                         DropTable();
                         break;
                     case 5:
-                        Console.WriteLine("1.Games\n2.Workers\n3.Orders\n4.Back\nChoose: "); 
+                        Console.WriteLine("1.Games\n2.Workers\n3.Orders\n4.Back\nChoose: ");
                         DeleteContentByID(int.Parse(Console.ReadLine()));
                         break;
                     case 6:
-                        Console.WriteLine("1.Games\n2.Workers\n3.Orders\n4.Orders by date\n5.Users\n6.Back\nChoose: "); 
+                        Console.WriteLine("1.Games\n2.Workers\n3.Orders\n4.Orders by date\n5.Users\n6.Back\nChoose: ");
                         ShowTablesByNumber(int.Parse(Console.ReadLine()));
                         break;
                     case 7:
@@ -1037,7 +1027,8 @@ namespace StoreDB
                         Console.WriteLine("1.Total orders \n2.Max orders\n3.Minimun orders\n4.Total worker sales\n5.Back\nChoose: ");
                         CountOrders(int.Parse(Console.ReadLine()));
                         break;
-                    case 12: Console.WriteLine("Good Bye!"); 
+                    case 12:
+                        Console.WriteLine("Good Bye!");
                         return;
                 }
                 Console.WriteLine("press any key..");

@@ -3,6 +3,35 @@ import { createLogger } from "../../utils/logger.js";
 
 const logger = createLogger('Games')
 
+const validateGameStock = (gameData) => {
+
+    if (gameData.GameStock !== undefined) {
+        if (
+            !Number.isInteger(gameData.GameStock) ||
+            gameData.GameStock < 0
+        ) {
+            throw {
+                status: 400,
+                message: "Game stock must be a non-negative integer"
+            };
+        }
+    }
+};
+const validateGamePrice = (gameData) => {
+    console.log(gameData.GamePrice, typeof gameData.GamePrice);
+    if (gameData.GamePrice !== undefined) {
+        if (
+            !Number.isFinite(gameData.GamePrice) ||
+            gameData.GamePrice < 0
+        ) {
+            throw {
+                status: 400,
+                message: "Game price must be a non-negative number"
+            };
+        }
+    }
+};
+
 export const getAllGamesService = async () => {
     const gameList = await gameDal.getAllGames();
     if (!gameList || gameList.length == 0) {
@@ -28,6 +57,8 @@ export const getGamesByIDService = async (gameID) => {
 }
 
 export const postNewGameService = async (gamesData) => {
+    validateGameStock(gamesData)
+    validateGamePrice(gamesData)
     const gameData = await gameDal.postNewGame(gamesData);
     if (!gameData) {
         const msg = `Failed to add new game`;
@@ -40,6 +71,8 @@ export const postNewGameService = async (gamesData) => {
 }
 
 export const updateGameService = async (gameID, gameData) => {
+    validateGameStock(gameData)
+    validateGamePrice(gameData)
     const gameId = await gameDal.getGamesByID(gameID);
     if (!gameId) {
         const msg = `Game not found`;
