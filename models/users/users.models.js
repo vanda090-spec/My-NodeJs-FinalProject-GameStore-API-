@@ -6,53 +6,53 @@ export const User = sequelize.define('User', {
         type: DataTypes.INTEGER,
         primaryKey: true,
         autoIncrement: true,
-        field:"UserID" 
+        field: "UserID"
     },
     userName: {
         type: DataTypes.STRING,
         allowNull: false,
-        field:"UserName",
-        validate:{
-            is:/^[a-z]+$/i,
-            len:[1,20]        
+        field: "UserName",
+        validate: {
+            is: /^[a-z0-9]+$/i,
+            len: [1, 20]
         }
 
     },
     userPassword: {
         type: DataTypes.STRING,
         allowNull: false,
-        field:"UserPassword",
-        validate:{
-            len:[6,100]
+        field: "UserPassword",
+        validate: {
+            len: [6, 100]
         }
     },
     userEmail: {
         type: DataTypes.STRING,
-        unique:true,
+        unique: true,
         allowNull: false,
-        field:"UserEmail",
-        validate:{
-            isEmail:true
+        field: "UserEmail",
+        validate: {
+            isEmail: true
         }
     },
     userPhone: {
         type: DataTypes.STRING,
         allowNull: false,
-        field:"UserPhone",
-        validate:{
-            len:[9,15]
+        field: "UserPhone",
+        validate: {
+            len: [9, 15]
         }
     },
     userCountry: {
         type: DataTypes.STRING,
         allowNull: false,
-        field:"UserCountry",
-        validate:{
-             is: /^[a-z]+$/i
+        field: "UserCountry",
+        validate: {
+            is: /^[a-z]+(?: [a-z]+)*$/i
         }
     }
 },
-{
+    {
         tableName: "Users",
         timestamps: false
     }

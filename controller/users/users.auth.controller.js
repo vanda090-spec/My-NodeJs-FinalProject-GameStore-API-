@@ -29,6 +29,7 @@ export const regUser = async (req, res) => {
         res.status(status).json(data)
 
     } catch (err) {
+
         res.status(err.status || 500).json({
             message: err.status ? err.message : "Internal server error"
         });
