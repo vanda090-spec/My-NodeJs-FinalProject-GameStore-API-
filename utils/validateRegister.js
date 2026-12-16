@@ -2,17 +2,21 @@ export const validateRegister = (userData) => {
 
     const { userName, userPassword, userEmail, userPhone, userCountry } = userData;
 
-    if (typeof userName !== "string" || !/^[a-z]{1,20}$/i.test(userName)) {
+    if (typeof userName !== "string" || !/^[a-z0-9]{1,20}$/i.test(userName)) {
         throw {
             status: 400,
-            message: "Username must contain 1-20 English letters"
+            message: "Username must contain 1-20 English letters or digits"
         };
     }
 
-    if (typeof userPassword !== "string" || userPassword.length < 6 || userPassword.length > 100) {
+    if (
+        typeof userPassword !== "string" ||
+        userPassword.length < 8 ||
+        Buffer.byteLength(userPassword, "utf8") > 72
+    ) {
         throw {
             status: 400,
-            message: "Password must contain between 6 and 100 characters"
+            message: "Password must contain at least 8 characters and not exceed 72 bytes"
         };
     }
 
@@ -30,10 +34,10 @@ export const validateRegister = (userData) => {
         };
     }
 
-    if (typeof userCountry !== "string" || !/^[a-z]+$/i.test(userCountry)) {
-        throw {
-            status: 400,
-            message: "Country must contain English letters only"
-        };
-    }
+  if (typeof userCountry !== "string" || !/^[a-z]+(?: [a-z]+)*$/i.test(userCountry)) {
+    throw {
+        status: 400,
+        message: "Country must contain English letters and may include spaces"
+    };
+}
 };
