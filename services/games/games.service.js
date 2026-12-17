@@ -33,16 +33,15 @@ const validateGamePrice = (gameData) => {
 };
 
 export const getAllGamesService = async () => {
+
     const gameList = await gameDal.getAllGames();
-    if (!gameList || gameList.length == 0) {
-        const msg = "No games found";
-        logger.warn(msg);
-        throw { status: 404, message: msg };
-    }
+
     const msg = `Found ${gameList.length} games`;
+
     logger.info(msg);
+
     return { status: 200, games: gameList };
-}
+};
 
 export const getGamesByIDService = async (gameID) => {
     const gameId = await gameDal.getGamesByID(gameID);
