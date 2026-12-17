@@ -14,19 +14,21 @@ export const logUserService = async (userName, userPassword) => {
     const user = await userDal.getUserByName(userName);
 
     if (!user) {
-        const message = `User ${userName} not found`;
-        logger.warn(message)
-        throw { status: 404, message };
-
+        const message = "Invalid username or password";
+        logger.warn(message);
+        throw { status: 401, message };
     }
-    const isValid = await comparePassword(userPassword, user.userPassword);
+
+    const isValid = await comparePassword(
+        userPassword,
+        user.userPassword
+    );
+
     if (!isValid) {
-        const message = "Invalid user or password";
-        logger.error(message);
-        throw { status: 400, message: message };
-
+        const message = "Invalid username or password";
+        logger.warn(message);
+        throw { status: 401, message };
     }
-
     const token = createToken(
         {
             userID: user.userID,

@@ -2,20 +2,22 @@ import { logUserService, registerUserService, updateUserService, userResetServic
 
 export const logUser = async (req, res) => {
     try {
-
         const { userName, userPassword } = req.body;
 
         const response = await logUserService(userName, userPassword);
 
-        const { status, ...data } = response
+        const { status, ...data } = response;
 
-        res.status(status).json(data)
+        res.status(status).json(data);
 
     } catch (err) {
-
-        res.status(err.status || 500).json(err.message);
+        res.status(err.status || 500).json({
+            message: err.status
+                ? err.message
+                : "Internal server error"
+        });
     }
-}
+};
 
 export const regUser = async (req, res) => {
     try {
