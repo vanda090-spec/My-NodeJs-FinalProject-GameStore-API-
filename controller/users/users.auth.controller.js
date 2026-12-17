@@ -1,4 +1,4 @@
-import { logUserService, registerUserService, updateUserService, userResetService } from "../../services/users/users.auth.service.js";
+import { logUserService, registerUserService, updateUserService, userResetService, changePasswordService } from "../../services/users/users.auth.service.js";
 
 export const logUser = async (req, res) => {
     try {
@@ -73,3 +73,30 @@ export const resetPassword = async (req, res) => {
         res.status(err.status || 500).json(err.message);
     }
 }
+
+export const changePassword = async (req, res) => {
+    try {
+
+        const { userID } = req.user;
+
+        const { currentPassword, newPassword } = req.body;
+
+        const response = await changePasswordService(
+            userID,
+            currentPassword,
+            newPassword
+        );
+
+        const { status, ...data } = response;
+
+        res.status(status).json(data);
+
+    } catch (err) {
+
+        res.status(err.status || 500).json({
+            message: err.status
+                ? err.message
+                : "Internal server error"
+        });
+    }
+};

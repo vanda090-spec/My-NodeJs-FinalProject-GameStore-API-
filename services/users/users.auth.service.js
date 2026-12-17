@@ -3,6 +3,7 @@ import { comparePassword } from "../../utils/comparePassword.js";
 import { createToken } from "../../utils/token.js";
 import { createLogger } from "../../utils/logger.js";
 import { validateRegister } from "../../utils/validateRegister.js";
+import { validatePassword } from "../../utils/validatePassword.js";
 
 import { userDal } from "../../dal/users/users.dal.js";
 
@@ -112,5 +113,69 @@ export const userResetService = async (userID, newPassword) => {
     return { status: 200, message: message, user: cleanUser }
 };
 
+export const changePasswordService = async (userID,currentPassword,newPassword) => {
+
+    if ( typeof currentPassword !== "string" || currentPassword.length === 0
+    ) {
+        throw {
+            status: 400,
+            message: "Current password is required"
+        };
+    }
+
+    validatePassword(newPassword);
+
+    const user = await userDal.getUserById(userID);
+
+    if (!user) {
+        throw {
+            status: 404,
+            message: "User not found"
+        };
+    }
+
+    const isValid = await comparePassword(
+        currentPassword,
+        user.userPassword
+    );
+
+    if (!isValid) {
+        throw {
+            status: 400,
+            message: "Current password is incorrect"
+        };
+    }
+
+    const isSamePassword = await comparePassword(
+        newPassword,
+        user.userPassword
+    );
+
+    if (isSamePassword) {
+        throw {
+            status: 400,
+            message: "New password must be different from current password"
+        };
+    }
+
+    const hashedPassword = await hashPassword(newPassword);
+
+    const updatedUser = await userDal.updateUser(userID, {
+        userPassword: hashedPassword
+    });
+
+    if (!updatedUser) {
+        throw {
+            status: 404,
+            message: "User not found"
+        };
+    }
+
+    const message = "Password updated successfully";
+
+    logger.info(`Password updated for user ${userID}`);
+
+    return { status: 200, message };
+};
 
 
