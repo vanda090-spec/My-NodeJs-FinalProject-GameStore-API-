@@ -82,47 +82,6 @@ export const registerUserService = async (userData) => {
     return { status: 201, message, user: cleanUser };
 };
 
-export const updateUserService = async (userID, updatedPassword) => {
-
-    const hashedPassword = await hashPassword(updatedPassword);
-
-    const user = await userDal.updateUser(userID, { userPassword: hashedPassword })
-
-    if (!user) {
-        const message = `User ${userID} not found`;
-        logger.warn(message);
-        throw { status: 404, message: message };
-    }
-
-    const { userPassword, ...cleanUser } = user;
-    const message = `Password updated for ${userID}`;
-    logger.info(message);
-    return { status: 200, message: message, user: cleanUser };
-};
-
-export const userResetService = async (userID, newPassword) => {
-    if (!userID || !newPassword) {
-        const message = "Invalid password";
-        logger.error(message)
-        throw { status: 400, message: message };
-    }
-
-    const hashedPassword = await hashPassword(newPassword);
-
-    const user = await userDal.updateUser(userID, { userPassword: hashedPassword });
-
-    if (!user) {
-        const message = `User ${userID} not found`;
-        logger.warn(message)
-        throw { status: 404, message: message };
-    }
-
-    const { userPassword, ...cleanUser } = user;
-    const message = "Password has been reset successfuly";
-    logger.info(message);
-    return { status: 200, message: message, user: cleanUser }
-};
-
 export const changePasswordService = async (userID, currentPassword, newPassword) => {
 
     if (typeof currentPassword !== "string" || currentPassword.length === 0

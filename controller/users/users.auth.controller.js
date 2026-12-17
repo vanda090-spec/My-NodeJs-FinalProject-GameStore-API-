@@ -1,4 +1,4 @@
-import { logUserService, registerUserService, updateUserService, userResetService, changePasswordService } from "../../services/users/users.auth.service.js";
+import { logUserService, registerUserService, changePasswordService } from "../../services/users/users.auth.service.js";
 
 export const logUser = async (req, res) => {
     try {
@@ -46,41 +46,6 @@ export const regUser = async (req, res) => {
     }
 }
 
-export const updatePassword = async (req, res) => {
-    try {
-
-        const { userID } = req.params;
-
-        const { updatedPassword } = req.body;
-
-        const response = await updateUserService(userID, updatedPassword);
-
-        const { status, ...data } = response
-
-        res.status(status).json(data)
-
-    } catch (err) {
-
-        res.status(err.status || 500).json(err.message);
-    }
-}
-
-export const resetPassword = async (req, res) => {
-    try {
-
-        const { userID, newPassword } = req.body;
-
-        const response = await userResetService(userID, newPassword);
-
-        const { status, ...data } = response
-
-        res.status(status).json(data)
-
-    } catch (err) {
-
-        res.status(err.status || 500).json(err.message);
-    }
-}
 
 export const changePassword = async (req, res) => {
     try {
