@@ -11,12 +11,12 @@ export const User = sequelize.define('User', {
     userName: {
         type: DataTypes.STRING,
         allowNull: false,
+        unique: true,
         field: "UserName",
         validate: {
             is: /^[a-z0-9]+$/i,
             len: [1, 20]
         }
-
     },
     userPassword: {
         type: DataTypes.STRING,

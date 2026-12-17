@@ -48,6 +48,16 @@ export const logUserService = async (userName, userPassword) => {
 export const registerUserService = async (userData) => {
 
     validateRegister(userData);
+    const existingName = await userDal.getUserByName(
+        userData.userName
+    );
+
+    if (existingName) {
+        throw {
+            status: 409,
+            message: "Username already exists"
+        };
+    }
 
     const existingUser = await userDal.getUserByEmail(userData.userEmail);
 
@@ -113,9 +123,9 @@ export const userResetService = async (userID, newPassword) => {
     return { status: 200, message: message, user: cleanUser }
 };
 
-export const changePasswordService = async (userID,currentPassword,newPassword) => {
+export const changePasswordService = async (userID, currentPassword, newPassword) => {
 
-    if ( typeof currentPassword !== "string" || currentPassword.length === 0
+    if (typeof currentPassword !== "string" || currentPassword.length === 0
     ) {
         throw {
             status: 400,
