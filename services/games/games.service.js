@@ -18,7 +18,7 @@ const validateGameStock = (gameData) => {
     }
 };
 const validateGamePrice = (gameData) => {
-    console.log(gameData.GamePrice, typeof gameData.GamePrice);
+
     if (gameData.GamePrice !== undefined) {
         if (
             !Number.isFinite(gameData.GamePrice) ||
