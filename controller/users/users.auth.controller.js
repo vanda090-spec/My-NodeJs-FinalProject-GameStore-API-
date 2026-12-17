@@ -32,8 +32,16 @@ export const regUser = async (req, res) => {
 
     } catch (err) {
 
+        if (err.name === "SequelizeUniqueConstraintError") {
+            return res.status(409).json({
+                message: "Username or email already exists"
+            });
+        }
+
         res.status(err.status || 500).json({
-            message: err.status ? err.message : "Internal server error"
+            message: err.status
+                ? err.message
+                : "Internal server error"
         });
     }
 }
