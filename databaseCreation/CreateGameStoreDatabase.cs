@@ -118,7 +118,7 @@ namespace StoreDB
                     SqlCommand mysqlCommand = mysqlConnection.CreateCommand();
                     mysqlCommand.CommandText = "create table Users" +
                         "(UserID int identity(1,1) primary key," +
-                        "UserName nvarchar(100) not null," +
+                       "UserName nvarchar(100) not null unique," + 
                         "UserPassword nvarchar(100)," +
                         "UserEmail nvarchar(50) unique not null," +
                         "UserPhone nvarchar(15)," +
