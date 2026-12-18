@@ -1,4 +1,4 @@
-import { getAllOrdersService, getOrderByIDService, postNewOrderService, updateOrderService, deleteOrderByIDService ,checkoutService, getOrdersByUserIDService} from "../../services/orders/orders.service.js";
+import { getAllOrdersService, getOrderByIDService,  updateOrderService, deleteOrderByIDService ,checkoutService, getOrdersByUserIDService} from "../../services/orders/orders.service.js";
 import { dateTimeFormater_il } from "../../utils/dateTimeFormater_il.js";
 
 export const getAllOrders = async (req, res) => {
@@ -30,20 +30,6 @@ export const getOrderByID = async (req, res) => {
     }
 }
 
-export const postNewOrder = async (req, res) => {
-    try {
-       
-        const orderData = {...req.body,
-        userID:req.user.userID};
-
-        const response = await postNewOrderService(orderData);
-        const { status, ...data } = response;
-
-        res.status(status).json(data);
-    } catch (err) {
-        res.status(err.status || 500).json(err.message);
-    }
-}
 
 export const updateOrder = async (req, res) => {
     try {

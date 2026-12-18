@@ -36,7 +36,6 @@ export const orderDal = {
         ]
     }),
 
-    postNewOrder: (orderData) => Order.create(orderData),
 
   checkout: (orders) => {
     return sequelize.transaction(async (transaction) => {

@@ -30,18 +30,6 @@ export const getOrderByIDService = async (orderID) => {
     return { status: 200, message: msg, order };
 }
 
-export const postNewOrderService = async (orderData) => {
-
-    const order = await orderDal.postNewOrder(orderData);
-    if (!order) {
-        const msg = `Failed to create new order`;
-        logger.error(msg);
-        throw { status: 400, message: msg };
-    }
-    const msg = `New order : ${order.OrderID} created`;
-    logger.info(msg);
-    return { status: 201, message: msg, order }
-}
 export const updateOrderService = async (orderID, orderData) => {
 
 
