@@ -1,4 +1,4 @@
-import { getAllWorkersService, getWorkerByIdService, postNewWorkerService,updateWorkerService, deleteWorkerByIdService,loginWorkerService } from "../../services/workers/workers.service.js";
+import { getAllWorkersService, getWorkerByIdService, postNewWorkerService, updateWorkerService, deleteWorkerByIdService, loginWorkerService } from "../../services/workers/workers.service.js";
 
 export const getAllworkers = async (req, res) => {
     try {
@@ -26,48 +26,53 @@ export const getWorkerByID = async (req, res) => {
         res.status(err.status || 500).json(err.message);
     }
 }
-export const postNewWorker =  async (req,res) =>{
- try{
-       
-    const workerData=req.body;
+export const postNewWorker = async (req, res) => {
+    try {
 
-    const response = await postNewWorkerService(workerData)
+        const workerData = req.body;
 
-    const {status,...data}=response;
-    
-    res.status(status).json(data);
+        const response = await postNewWorkerService(workerData)
 
- }catch(err){
-
-    res.status(err.status || 500).json(err.message);
- }
-}
-export const updateWorker = async (req,res)=>{
-    try{
-            const workerID=req.params.workerID;
-    const workerData=req.body;
-
-    const response=await updateWorkerService(workerID,workerData);
-    
-    const {status,...data}=response;
-    
-    res.status(status).json(data)
-
-    }catch(err){
-     res.status(err.status || 500).json(err.message)
-    }
-}
-export const deleteWorkerByID=async(req,res)=>{
-    try{
-        const workerID=req.params.workerID;
-
-        const response=await deleteWorkerByIdService(workerID);
-
-        const {status,...data}=response;
+        const { status, ...data } = response;
 
         res.status(status).json(data);
-    }catch(err){
+
+    } catch (err) {
+
         res.status(err.status || 500).json(err.message);
+    }
+}
+export const updateWorker = async (req, res) => {
+    try {
+        const workerID = req.params.workerID;
+        const workerData = req.body;
+
+        const response = await updateWorkerService(workerID, workerData);
+
+        const { status, ...data } = response;
+
+        res.status(status).json(data)
+
+    } catch (err) {
+        res.status(err.status || 500).json(err.message)
+    }
+}
+export const deleteWorkerByID = async (req, res) => {
+    try {
+        const workerID = req.params.workerID;
+
+        const response = await deleteWorkerByIdService(workerID);
+
+        const { status, ...data } = response;
+
+        res.status(status).json(data);
+    } 
+    catch (err) {
+        res.status(err.status || 500).json({
+            message: err.status
+                ? err.message
+                : "Internal server error"
+        });
     }
 }
 export const loginWorker = async (req, res) => {

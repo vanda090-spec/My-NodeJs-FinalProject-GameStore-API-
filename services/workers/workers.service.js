@@ -76,7 +76,7 @@ export const updateWorkerService = async (workerID, workerData) => {
         throw { status: 404, message: "Worker not found" };
     }
 
-    const allowedFields = [ "WorkerName","WorkerSalary", "WorkerRole"];
+    const allowedFields = ["WorkerName", "WorkerSalary", "WorkerRole"];
 
     if (Object.keys(workerData).some(
         (field) => !allowedFields.includes(field)
@@ -117,7 +117,9 @@ export const updateWorkerService = async (workerID, workerData) => {
 
     return { status: 200, message: msg, worker: cleanWorker };
 };
+
 export const deleteWorkerByIdService = async (workerID) => {
+
     const worker = await workerDal.getWorkerByID(workerID);
 
     if (!worker) {
@@ -125,7 +127,19 @@ export const deleteWorkerByIdService = async (workerID) => {
         logger.error(msg)
         throw { status: 404, message: msg }
     }
-    await workerDal.deleteWorkerByID(workerID);
+    try {
+        await workerDal.deleteWorkerByID(workerID);
+    } catch (err) {
+
+        if (err.name === "SequelizeForeignKeyConstraintError") {
+            throw {
+                status: 409,
+                message: "Cannot delete a worker associated with existing orders"
+            };
+        }
+
+        throw err;
+    }
     const msg = `Worker ${workerID} has been deleted`;
     logger.info(msg);
     return { status: 200, message: msg }

@@ -74,7 +74,19 @@ export const deleteUserService = async (userID) => {
             message
         }
     }
-    await userDal.deleteUser(userID);
+    try {
+        await userDal.deleteUser(userID);
+    } catch (err) {
+
+        if (err.name === "SequelizeForeignKeyConstraintError") {
+            throw {
+                status: 409,
+                message: "Cannot delete a user associated with existing orders"
+            };
+        }
+
+        throw err;
+    }
     const message = `User ${user.userName} deleted successfully`;
     logger.info(message);
     const { userPassword, ...cleanUser } = user.toJSON();
