@@ -173,11 +173,11 @@ http://localhost:2001/main
 
 ### Users
 
-| PUT | /users/info/me | Customer |
-| PATCH | /users/info/me | Customer |
 | Method | Endpoint | Access |
 |---|---|---|
 | GET | /users/info/me | Customer |
+| PUT | /users/info/me | Customer |
+| PATCH | /users/info/me | Customer |
 | GET | /users/info | Admin |
 | GET | /users/info/:userID | Admin |
 | DELETE | /users/info/:userID | Admin |
