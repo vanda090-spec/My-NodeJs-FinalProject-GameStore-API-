@@ -169,9 +169,12 @@ http://localhost:2001/main
 |---|---|---|
 | POST | /users/auth/register | Public |
 | POST | /users/auth/login | Public |
+| PATCH | /users/auth/password | Customer |
 
 ### Users
 
+| PUT | /users/info/me | Customer |
+| PATCH | /users/info/me | Customer |
 | Method | Endpoint | Access |
 |---|---|---|
 | GET | /users/info/me | Customer |
@@ -296,7 +299,8 @@ POST /main/games
 {
     "GameName": "Example Game",
     "GamePrice": 99.99,
-    "GameCategory": "Action"
+    "GameCategory": "Action",
+    "GameStock": 20
 }
 ```
 
@@ -329,9 +333,10 @@ The checkout process:
 
 1. Identifies the customer from the authenticated JWT.
 2. Validates the submitted items.
-3. Creates orders inside a database transaction.
-4. Rolls back the transaction if order creation fails.
-5. Returns the result to the client.
+3. Checks game availability and stock.
+4. Updates inventory and creates orders within a database transaction.
+5. Rolls back all changes if any operation fails.
+6. Returns the result to the client.
 
 The customer ID is obtained from the authenticated request rather than the request body.
 
@@ -627,7 +632,12 @@ The API is connected to a React frontend developed as a separate Full-Stack proj
 - Role-based navigation.
 - Protected routes.
 - Loading and error handling.
-
+- Customer profile editing.
+- Customer password management.
+- Inventory management.
+- Registered customers overview.
+- Administrative dashboard with sales statistics and charts.
+- 
 ### Frontend Repository
 
 [GameStore React Client](https://github.com/vanda090-spec/My-React-FinalProject-GameStore)
